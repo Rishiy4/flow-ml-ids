@@ -1,4 +1,5 @@
 scapy
+numpy
 flask
 pandas
 scikit-learn
