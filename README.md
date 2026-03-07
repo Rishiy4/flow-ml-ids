@@ -1,103 +1,150 @@
-#===============ML-Based Flow Intrusion Detection System=============================
-#====================================OVERVIEW========================================
-Overview:
--This project implements a hybrid, Flow-based Network intrusion Detection System(IDS) using:
-	-Real time packet capture with scapy
-	-Machine learning (RandomForest)
-	-Behavioral port-scan detection
-	-Severity classification (LOW/MEDUIM/HIGH)
-	-Persistent JSON alert Logging
-	-FLask Based monitoring dashboard
--The System analyzes live network traffic, extracts flow-level features, performs ML-based anomaly detection, and presents alerts in a real-time dashboard.
+# ML-Based Flow Intrusion Detection System (Flow IDS)
 
-#==================================ARCHITECTURE=======================================
-	Packet Capture (Scapy)
-	        ↓
-	Flow Aggregation
-	        ↓
-	Feature Extraction
-	        ↓
-	ML Model (RandomForest)
-	        ↓
-	Severity Classification
-	        ↓
-	Alert Logging (JSON)
-	        ↓
-	Flask Monitoring Dashboard
+A lightweight **Network Intrusion Detection System (IDS)** that monitors network traffic in real time, detects suspicious behavior using machine learning, and visualizes alerts through a **SOC-style monitoring dashboard**.
 
-#=====================================FEATURES=======================================
-Features:
-	-Real time packet capture using Scapy
-	-Flow based traffic analysis
-	-RandomForest ML-based anomaly detection
-	-Probability based severity classification (HIGH/MEDUIM)
-	-Behavioral port-scan detection
-	-Persistent JSON alert Logging
-	-Live web dashboard with severity statistics
-	-Dockerized dashboard deployment
+This project demonstrates practical security engineering concepts including **packet analysis, flow-based detection, anomaly detection, and threat intelligence enrichment**.
 
-#=================================DETECTION=LOGIC==================================
-ML Detection:
-	-High:Probability >=0.85
-	-Meduim:Probability >=0.60
-Behavioral Detection:
-	-Port scan detected if number of unique ports from same source exceeds threshold.
+---
 
-#================================TECH=STACK======================================
-Tools used:
-	-Python
-	-Scapy
-	-Scikit Learn
-	-Pandas
-	-Flask
-	-Docker
-	-JSON Logging
+# Overview
 
-#==============================PROJECT==STRUCTURE================================
-	flow-ml-ids/
-	│
-	├── app/
-	│   ├── flow_ids.py
-	│   └── dashboard.py
-	│
-	├── models/
-	│   ├── flow_ids_model.pkl
-	│   └── flow_scaler.pkl
-	│
-	├── logs/
-	│   └── alerts.log
-	│
-	├── requirements.txt
-	├── Dockerfile
-	└── README.md
+The system captures live network packets, aggregates them into flows, extracts statistical features, and evaluates them using a trained machine learning model. When suspicious activity is detected, alerts are generated and displayed in a dashboard.
 
-#==============================INSTALLATION======================================
-Installation:
-	-git clone https://github.com/Rishiy4/flow-ml-ids.git
-	-cd flow-ml-ids
-	-python -m venv venv
-	-source venv/bin/activate
-	-pip install -r requirements.txt
+The project also includes behavioral detection for **port scanning attacks** and integrates **IP reputation checks** for enriched security alerts.
 
-IDS Running:
-	-sudo -E ./venv/bin/python app/flow_ids.py
-Dashboard Running:
-	-source venv/bin/activate
-	-python app/dashboard.py
-	-Dashboard runs at http://127.0.0.1:5000
-Running Docker:
-	-docker build -t flow-ids .
-	-docker run -p 5000:5000 flow-ids
-Testing:
-	-sudo nmap -sS -A -T5 <target-ip>
-	-Above command generates scan traffic
+---
 
-#============================FUTURE==IMPROVEMENTS================================
-In Developing Stage Features:
-	-Real time WebSocket Streaming
-	-Time based alert trend visualization
-	-Authentication system
-	-REST API for alerts
-	-DIstributed IDS Deployment
+# Key Features
 
-=================================================================================
+## Real-Time Network Monitoring
+- Packet capture using **Scapy**
+- Flow-based traffic aggregation
+- Statistical feature extraction from network flows
+
+## Threat Detection
+- Machine learning-based anomaly detection
+- Behavioral **port scan detection**
+- Threat intelligence enrichment (IP reputation)
+
+## SOC Dashboard
+- Alert severity visualization
+- Interactive charts
+- Top attacking IP addresses
+- Recent alerts table
+- Automatic dashboard refresh
+
+## Alert Logging
+- Structured **JSON alert logs**
+- Timestamped security events
+- Detailed detection information
+
+---
+
+# System Architecture
+Network Traffic
+│
+▼
+Packet Capture (Scapy)
+│
+▼
+Flow Aggregation
+│
+▼
+Feature Extraction
+│
+▼
+ML Detection Model
+│
+▼
+Threat Intelligence Lookup
+│
+▼
+Alert Logging
+│
+▼
+SOC Dashboard
+
+---
+
+# Project Structure
+flow-ml-ids
+│
+├── app
+│ ├── flow_ids.py # IDS detection engine
+│ └── dashboard.py # SOC dashboard
+│
+├── models
+│ ├── flow_ids_model.pkl
+│ └── flow_scaler.pkl
+│
+├── logs # Alert logs
+│
+├── threat_intel.py # IP reputation checks
+├── run.sh # Start IDS + dashboard
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+
+---
+
+# Installation
+
+Clone the repository:
+
+    ```bash
+    git clone https://github.com/<your-username>/flow-ml-ids.git
+    cd flow-ml-ids
+
+create virtual environment:
+    python -m venv venv
+    source venv/bin/activate
+
+install dependencies:
+    pip install -r requirements.txt
+
+---
+Running the system:
+    ./run.sh
+---
+Machine Learning Model:
+
+    The intrusion detection model was trained using the CICIDS network intrusion dataset.
+
+    Extracted flow features include:
+
+       -Flow duration
+       -Packet count
+       -Byte count
+       -Average packet size
+       -Packets per second
+       -Bytes per second
+
+    The trained model predicts the probability of malicious network behavior.
+---
+Future Improvements:
+
+    Planned enhancements include:
+
+       -Alert timeline visualization
+       -Traffic metrics dashboard
+       -GeoIP attack visualization
+       -Alert correlation engine
+       -Threat intelligence feed aggregation
+       -Log rotation system
+       -Advanced dashboard analytics
+---
+Technologies Used:
+
+   -Python
+   -Scapy
+   -scikit-learn
+   -Pandas
+   -Flask
+   -Chart.js
+   -Docker
+---
+License:
+
+   MIT License
+---
